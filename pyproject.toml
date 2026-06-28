@@ -1,0 +1,34 @@
+[project]
+name = "chicken-disease-classification"
+version = "0.1.0"
+description = "Chicken fecal image classification with VGG16 transfer learning"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+    "tensorflow",
+    "pandas",
+    "dvc",
+    "notebook",
+    "numpy",
+    "matplotlib",
+    "seaborn",
+    "python-box==6.0.2",
+    "pyYAML",
+    "tqdm",
+    "ensure==1.0.2",
+    "joblib",
+    "types-PyYAML",
+    "scipy",
+    "Flask",
+    "Flask-Cors",
+]
+
+[project.scripts]
+train-pipeline = "chicken_classifier.pipeline.runner:run_pipeline"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

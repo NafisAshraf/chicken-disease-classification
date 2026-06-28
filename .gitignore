@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+artifacts/
+logs/
+prediction_test_file/*
+!prediction_test_file/.gitkeep
+scores.json
+inputImage.jpg

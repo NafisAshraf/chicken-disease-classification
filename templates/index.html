@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chicken Disease Classification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="workspace">
+            <div class="panel upload-panel">
+                <div class="brand-row">
+                    <div class="mark" aria-hidden="true">
+                        <span></span>
+                    </div>
+                    <div>
+                        <h1>Chicken Disease Classification</h1>
+                        <p>Fecal image screening for Healthy and Coccidiosis classes</p>
+                    </div>
+                </div>
+
+                <label class="drop-zone" for="fileInput" id="dropZone">
+                    <input type="file" id="fileInput" accept="image/*">
+                    <img id="previewImage" alt="Selected sample preview">
+                    <div class="empty-state" id="emptyState">
+                        <div class="sample-icon" aria-hidden="true"></div>
+                        <strong>Select a fecal image</strong>
+                        <span>JPG, PNG, or JPEG files are accepted</span>
+                    </div>
+                </label>
+
+                <div class="actions">
+                    <button type="button" class="secondary" id="clearButton">Clear</button>
+                    <button type="button" class="primary" id="predictButton">Predict</button>
+                </div>
+            </div>
+
+            <aside class="panel result-panel">
+                <div class="status-line">
+                    <span id="statusDot"></span>
+                    <p id="statusText">Waiting for an image</p>
+                </div>
+
+                <div class="result-card">
+                    <span>Prediction</span>
+                    <strong id="predictionLabel">--</strong>
+                </div>
+
+                <div class="detail-grid">
+                    <div>
+                        <span>Model</span>
+                        <strong>VGG16</strong>
+                    </div>
+                    <div>
+                        <span>Image size</span>
+                        <strong>224 x 224</strong>
+                    </div>
+                    <div>
+                        <span>Classes</span>
+                        <strong>2</strong>
+                    </div>
+                    <div>
+                        <span>Pipeline</span>
+                        <strong>TensorFlow</strong>
+                    </div>
+                </div>
+
+                <pre id="jsonOutput">{}</pre>
+            </aside>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
